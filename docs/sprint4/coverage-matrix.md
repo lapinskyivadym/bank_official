@@ -35,13 +35,13 @@
 
 | BL | Правило | Метод | Тест | Дані / межі | Тип | Автор | Рецензент | Статус |
 |---|---|---|---|---|---|---|---|---|
-| BL-70 | початковий стан | `balance`, `history` | `newLedgerIsEmpty` | 0.00; порожня історія | норм. | | | |
-| BL-70 | баланс після операцій | `deposit`, `withdraw` | `depositThenPartialWithdrawChangesBalance` | 500 − 120.50 = 379.50 | норм. | | | |
-| BL-70 | суми лише додатні | `deposit`, `withdraw` | `nonPositiveAmountsAreRejected` (параметр.) | 0, 0.00, −0.01, −100 → IAE | межі | | | |
-| BL-70 | овердрафт заборонено | `withdraw` | `withdrawAboveBalanceIsRejected` | 100.01 з 100.00 → ISE, баланс не змінився | межі | | | |
-| BL-70 | 🔴 списання рівно балансу дозволено | `withdraw` | `withdrawExactlyWholeBalanceIsAllowed` | 100.00 з 100.00 → баланс 0.00 | межі | | | |
-| BL-80 | 🔴 порядок історії | `history` | `historyKeepsOperationOrder` | +10, +20, −5 → у цьому порядку; баланс після: 10, 30, 25 | норм. | | | |
-| BL-80 | історія незмінювана | `history` | `historyIsUnmodifiable` | `add` → UnsupportedOperationException | негат. | | | |
+| BL-70 | початковий стан | `balance`, `history` | `newLedgerIsEmpty` | 0.00; порожня історія | норм. | Фризюк Д. | Лапінський В. | ✅ Passed |
+| BL-70 | баланс після операцій | `deposit`, `withdraw` | `depositThenPartialWithdrawChangesBalance` | 500 − 120.50 = 379.50 | норм. | Фризюк Д. | Лапінський В. | ✅ Passed |
+| BL-70 | суми лише додатні | `deposit`, `withdraw` | `nonPositiveAmountsAreRejected` (параметр.) | 0, 0.00, −0.01, −100 → IAE | межі | Фризюк Д. | Лапінський В. | ✅ Passed |
+| BL-70 | овердрафт заборонено | `withdraw` | `withdrawAboveBalanceIsRejected` | 100.01 з 100.00 → ISE, баланс не змінився | межі | Фризюк Д. | Лапінський В. | ✅ Passed |
+| BL-70 | 🔴 списання рівно балансу дозволено | `withdraw` | `withdrawExactlyWholeBalanceIsAllowed` | 100.00 з 100.00 → баланс 0.00 | межі | Фризюк Д. | Лапінський В. | ❌ Failed (BUG-008) |
+| BL-80 | 🔴 порядок історії | `history` | `historyKeepsOperationOrder` | +10, +20, −5 → у цьому порядку; баланс після: 10, 30, 25 | норм. | Фризюк Д. | Лапінський В. | ❌ Failed (BUG-009) |
+| BL-80 | історія незмінювана | `history` | `historyIsUnmodifiable` | `add` → UnsupportedOperationException | негат. | Фризюк Д. | Лапінський В. | ✅ Passed |
 
 ## Підсумок плану (для 4 осіб: ≥ 16 юніт-тестів; параметризований метод = 1 тест)
 
