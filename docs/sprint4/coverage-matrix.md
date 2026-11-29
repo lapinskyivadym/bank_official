@@ -22,14 +22,14 @@
 
 | BL | Правило | Метод | Планований тест | Дані / межі | Тип | Автор | Рецензент | Статус |
 |---|---|---|---|---|---|---|---|---|
-| BL-40 | amount > 0 | `validate` | `nonPositiveAmountIsRejected` (параметр.) | 0, −0.01, −1 → `AMOUNT_NOT_POSITIVE`; 0.01 — дозволено | межі | | | |
-| BL-40 | amount ≤ balance | `validate` | `amountAboveBalanceIsRejected` | balance 1000: amount 1000 → ок; 1000.01 → `INSUFFICIENT_FUNDS` | межі | | | |
-| BL-40 | todaySpent + amount ≤ 50 000 | `validate` | `dailyLimitBoundaries` (параметр.) | spent 0: 49999.99 ✔; 🔴 50000 ✔; 50000.01 → `DAILY_LIMIT_EXCEEDED`; spent 30000: 🔴 20000 ✔, 20000.01 ✗ | межі | | | |
-| BL-40 | from ≠ to | `validate` | `sameAccountIsRejected` | однаковий валідний IBAN → `SAME_ACCOUNT` | негат. | | | |
-| BL-40 | кілька порушень одразу | `validate` | `severalViolationsAreAllReported` (`assertAll`) | amount > balance і ліміт перевищено → обидва коди | комбін. | | | |
-| BL-50 | IBAN = «UA» + 27 цифр (29 символів) | `isValidIban` | `ibanFormat` (параметр.) | валідний ✔; 28 і 30 символів ✗; «ua…» ✗; літера всередині ✗; порожній ✗; null ✗ | межі | | | |
-| BL-50 | IBAN відправника | `validate` | `invalidSenderIban` | «UA123» → `INVALID_FROM_IBAN` | негат. | | | |
-| BL-50 | 🔴 IBAN одержувача | `validate` | `invalidRecipientIban` | «UA123» → `INVALID_TO_IBAN` | негат. | | | |
+| BL-40 | amount > 0 | `validate` | `nonPositiveAmountIsRejected` (параметр.) | 0, −0.01, −1 → `AMOUNT_NOT_POSITIVE`; 0.01 — дозволено | межі | Мельниченко А. | Лапінський В. | ✅ Passed |
+| BL-40 | amount ≤ balance | `validate` | `amountAboveBalanceIsRejected` | balance 1000: amount 1000 → ок; 1000.01 → `INSUFFICIENT_FUNDS` | межі | Мельниченко А. | Лапінський В. | ✅ Passed |
+| BL-40 | todaySpent + amount ≤ 50 000 | `validate` | `dailyLimitBoundaries` (параметр.) | spent 0: 49999.99 ✔; 🔴 50000 ✔; 50000.01 → `DAILY_LIMIT_EXCEEDED`; spent 30000: 🔴 20000 ✔, 20000.01 ✗ | межі | Мельниченко А. | Лапінський В. | ❌ Failed (BUG-013) |
+| BL-40 | from ≠ to | `validate` | `sameAccountIsRejected` | однаковий валідний IBAN → `SAME_ACCOUNT` | негат. | Мельниченко А. | Лапінський В. | ✅ Passed |
+| BL-40 | кілька порушень одразу | `validate` | `severalViolationsAreAllReported` (`assertAll`) | amount > balance і ліміт перевищено → обидва коди | комбін. | Мельниченко А. | Лапінський В. | ✅ Passed |
+| BL-50 | IBAN = «UA» + 27 цифр (29 символів) | `isValidIban` | `ibanFormat` (параметр.) | валідний ✔; 28 і 30 символів ✗; «ua…» ✗; літера всередині ✗; порожній ✗; null ✗ | межі | Лапінський В. | Фризюк Д. | ✅ Passed |
+| BL-50 | IBAN відправника | `validate` | `invalidSenderIban` | «UA123» → `INVALID_FROM_IBAN` | негат. | Лапінський В. | Фризюк Д. | ✅ Passed |
+| BL-50 | 🔴 IBAN одержувача | `validate` | `invalidRecipientIban` | «UA123» → `INVALID_TO_IBAN` | негат. | Лапінський В. | Фризюк Д. | ❌ Failed (BUG-014) |
 
 ## AccountLedger (клас `AccountLedgerTest`) — написано в `AccountLedgerTest.java`
 
