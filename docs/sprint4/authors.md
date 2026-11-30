@@ -8,3 +8,6 @@
 | Обозюк Олександр | @oboziuk | Тест-аналітик | LoanCalculatorTest | |
 | Мельниченко Артемій | @ykotoroya-fb41 | Інженер з тестування | TransferValidatorTest (BL-40) |24.11.2026|
 | Лапінський Вадим | @lapinskyivadym | Скрам-майстер / рецензент | TransferValidatorTest (BL-50) | |
+| Обозюк Олександр | @oboziuk | Тест-аналітик | LoanCalculatorTest | 26.11.2026 |
+| Мельниченко Артемій | @ykotoroya-fb41 | Інженер з тестування | TransferValidatorTest (BL-40) | 29.11.2026 |
+| Лапінський Вадим | @lapinskyivadym | Скрам-майстер / рецензент | TransferValidatorTest (BL-50) | 29.11.2026 |
