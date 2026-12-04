@@ -23,19 +23,25 @@
   mvn test -Dtest=AccountLedgerTest
   ```
 
-## 3. Звіти про виконання
-- Детальні звіти Maven Surefire генеруються після запуску у папці `target/surefire-reports/` (`*.txt` та `TEST-*.xml`).
-- Зведений протокол запуску та перелік знайдених дефектів модуля: [`docs/sprint4/surefire-summary.md`](docs/sprint4/surefire-summary.md).
+## 3. Звіти про виконання та досьє якості v4
+- **Досьє якості v4 — розділ «Автоматизація»** (норматив план/факт, реєстр дефектів із severity, висновок щодо стану модуля `v1.0.0`): [`docs/sprint4/README.md`](docs/sprint4/README.md).
+- **Протокол запуску тестів Maven Surefire** та перелік «червоних» тестів: [`docs/sprint4/surefire-summary.md`](docs/sprint4/surefire-summary.md).
+- **Матриця покриття вимог BL та UI-сценаріїв** (звірена із `SRS-1.1.md`): [`docs/sprint4/coverage-matrix.md`](docs/sprint4/coverage-matrix.md).
+- **Протокол code review за чек-листом §5.3:** [`docs/sprint4/review.md`](docs/sprint4/review.md).
+- **Трекер дефектів модуля `v1`:** [GitHub Issues (`label:module`)](https://github.com/lapinskyivadym/bank_official/issues?q=is%3Aissue+label%3Amodule).
+- Детальні файли звітів Maven Surefire генеруються після запуску у папці `target/surefire-reports/` (`*.txt` та `TEST-*.xml`).
 
 ## 4. Структура репозиторію
 ```text
 ├── pom.xml                                      # Конфігурація Maven, JUnit 5.10.2, Selenium 4.21.0
 ├── docs/sprint4/
+│   ├── README.md                                # Досьє якості v4: розділ «Автоматизація»
 │   ├── authors.md                               # Ролі учасників у Спринті 4
 │   ├── tasks.md                                 # Таблиця розподілу задач
 │   ├── coverage-matrix.md                       # Матриця покриття вимог BL тестами
 │   ├── ui-scenarios.md                          # Перелік UI-сценаріїв та локаторів
 │   ├── surefire-summary.md                      # Протокол запуску тестів
+│   ├── review.md                                # Протокол code review за чек-листом §5.3
 │   └── retro.md                                 # Протокол ретроспективи
 ├── selenium-ide/                                # Записані сценарії Selenium IDE (*.side) та Java-експорт
 └── src/
@@ -48,7 +54,7 @@
 ```
 
 ## 5. Команда та автори тестів (Спринт 4)
-- **Фризюк Денис** (Керівник тестування) — `AccountLedgerTest.java` (BL-70/80), інфраструктура репозиторію, `README.md`, `surefire-summary.md`.
+- **Фризюк Денис** (Керівник тестування) — `AccountLedgerTest.java` (BL-70/80, 7 методів), план покриття BL, інфраструктура репозиторію, `README.md`, розділ «Автоматизація» досьє (`docs/sprint4/README.md`), `surefire-summary.md`, code review (`docs/sprint4/review.md`).
 - **Обозюк Олександр** (Тест-аналітик) — матриця покриття BL, `LoanCalculatorTest.java` (BL-10/20/30), UI-сценарії та WebDriver-тести.
 - **Мельниченко Артемій** (Інженер з тестування) — `TransferValidatorTest.java` (BL-40), запис та експорт Selenium IDE, WebDriver-тести.
 - **Лапінський Вадим** (Скрам-майстер / Рецензент) — `TransferValidatorTest.java` (BL-50), таблиця задач, code review тестів та баг-репортів, протокол ретро.
