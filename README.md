@@ -50,7 +50,9 @@
         ├── AccountLedgerTest.java               # Юніт-тести BL-70, BL-80
         ├── LoanCalculatorTest.java              # Юніт-тести BL-10, BL-20, BL-30
         ├── TransferValidatorTest.java           # Юніт-тести BL-40, BL-50
-        └── ui/                                  # Selenium WebDriver UI-тести (@Tag("ui"))
+        └── ui/                                  # Selenium WebDriver UI-тести (@Tag("ui"), 7 сценаріїв)
+            ├── ParaBankTransfersUiTest.java     # Сценарії 1–4 (TC-005, TC-035, TC-017, TC-019)
+            └── AdditionalCabinetUiTests.java    # Сценарії 5–7 (TC-012/013, TC-017-SAV, TC-021)
 ```
 
 ## 5. Команда та автори тестів (Спринт 4)
