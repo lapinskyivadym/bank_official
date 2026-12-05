@@ -1,3 +1,4 @@
+cat << 'EOF' > src/test/java/ua/kpi/tzyapz/finkit/LoanCalculatorTest.java
 package ua.kpi.tzyapz.finkit;
 
 import org.junit.jupiter.api.DisplayName;
@@ -102,3 +103,4 @@ class LoanCalculatorTest {
                 () -> calculator.totalInterest(new BigDecimal("100000"), null, 12));
     }
 }
+EOF
