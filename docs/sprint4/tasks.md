@@ -10,15 +10,15 @@
 | 2 | Репозиторій: `pom.xml`, модуль v1, `.gitignore`, перевірка збірки | КТ | Фризюк Денис | 1 | 1 | готово | `pom.xml`, `.gitignore`, `src/main/` | Мельниченко Артемій |
 | 2.1 | Перевірка `mvn test` на машині кожного учасника | ІТ | Мельниченко Артемій | 1 | 1 | готово | повідомлення в чаті, `authors.md` | Фризюк Денис |
 | 3 | Матриця покриття BL (звірка з `SRS-1.1.md`, межі) | ТА + КТ | Обозюк Олександр, Фризюк Денис | 3 | 3 | готово | `docs/sprint4/coverage-matrix.md` | Фризюк Денис (`review.md`) |
-| 4 | `LoanCalculatorTest` (BL-10/20/30 — 6 методів) | ТА | Обозюк Олександр | 3 | 3 | на рецензії | `src/test/.../LoanCalculatorTest.java` (зауваження у `review.md`) | Лапінський Вадим, Фризюк Денис |
+| 4 | `LoanCalculatorTest` (BL-10/20/30 — 6 методів) | ТА | Обозюк Олександр | 3 | 3 | готово | `src/test/.../LoanCalculatorTest.java` (зауваження у `review.md`) | Лапінський Вадим, Фризюк Денис |
 | 5 | `AccountLedgerTest` (BL-70/80 — 7 методів) | КТ | Фризюк Денис | 2 | 2 | готово | `src/test/.../AccountLedgerTest.java` | Лапінський Вадим |
 | 6 | `TransferValidatorTest` — BL-40 (4 методи) | ІТ | Мельниченко Артемій | 2 | 2 | готово | `src/test/.../TransferValidatorTest.java` | Лапінський Вадим |
 | 7 | `TransferValidatorTest` — BL-50 (IBAN, 3 методи) | СМ | Лапінський Вадим | 2 | 2 | готово | `src/test/.../TransferValidatorTest.java` | Фризюк Денис (`review.md`) |
 | 8 | Звіти про дефекти модуля (кожен — за своїми червоними тестами; ≥4) | усі | кожен автор свого (6 дефектів) | 1 на дефект | 7 | готово | GitHub Issues `#9, #10, #12, #15–#18` (`label:module`) | Лапінський Вадим |
 | 9 | Selenium IDE: сценарій `TC005_Login`, `.side`, експорт Java | ІТ | Мельниченко Артемій | 3 | 3 | готово | `selenium-ide/finkit.side`, `export/TC005LoginTest.java` | Обозюк Олександр |
-| 10 | Перелік UI-сценаріїв (кроки, локатори, очікування) | ТА | Обозюк Олександр | 2 | 2 | в роботі | `docs/sprint4/ui-scenarios.md` (зауваження у `review.md`) | Фризюк Денис (`review.md`) |
-| 11 | WebDriver-тести, сценарії 1–4 (`TC-005`, `TC-035`, `TC-017`, `TC-019`) | ІТ | Мельниченко Артемій | 4 | 4 | на рецензії | `src/test/.../ui/ParaBankTransfersUiTest.java` | Лапінський Вадим |
-| 11.1 | WebDriver-тести, сценарії 5–6 (+ запас 7) | ТА | Обозюк Олександр | 2 | 1 | в роботі | `docs/sprint4/ui-scenarios.md` → `src/test/.../ui/` | Лапінський Вадим |
+| 10 | Перелік UI-сценаріїв (кроки, локатори, очікування) | ТА | Обозюк Олександр | 2 | 2 | готово | `docs/sprint4/ui-scenarios.md` (зауваження у `review.md`) | Фризюк Денис (`review.md`) |
+| 11 | WebDriver-тести, сценарії 1–4 (`TC-005`, `TC-035`, `TC-017`, `TC-019`) | ІТ | Мельниченко Артемій | 4 | 4 | готово | `src/test/.../ui/ParaBankTransfersUiTest.java` | Лапінський Вадим |
+| 11.1 | WebDriver-тести, сценарії 5–6 (+ запас 7) | ТА | Обозюк Олександр | 2 | 1 | готово | `docs/sprint4/ui-scenarios.md` → `src/test/.../ui/` | Лапінський Вадим |
 | 12 | Code review кожного тест-класу за чек-листом 5.3 | СМ + КТ | Лапінський Вадим, Фризюк Денис | 3 | 3 | готово | `docs/sprint4/review.md`, PR `#11, #13, #14` | — |
 | 13 | `README.md`, `surefire-summary.md`, розділ «Автоматизація» досьє | КТ | Фризюк Денис | 3 | 3 | готово | `README.md`, `docs/sprint4/README.md`, `docs/sprint4/surefire-summary.md` | Лапінський Вадим |
 | 14 | Репетиція демо (`mvn clean test` у чистій збірці) | КТ | Фризюк Денис | 1 | 1 | готово | відтворено у `docs/sprint4/surefire-summary.md` | — |
