@@ -127,3 +127,4 @@ class AdditionalCabinetUiTests {
     }
 }
 EOF
+ls -la src/test/java/ua/kpi/tzyapz/finkit/ui/AdditionalCabinetUiTests.java
