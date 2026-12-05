@@ -70,4 +70,16 @@ Tests run: 58, Failures: 10, Errors: 1, Skipped: 0
 - `savingsAccountReceivesOpeningDeposit` (`TC-017`) — **❌ Failed** (`expected: <$1500.00> but was: <$515.50>`)
 - `transfersOneCentBetweenOwnAccounts` (`TC-019`) — **❌ Failed** (`expected: <$1500.00> but was: <$515.50>`)
 
-*Пояснення до падінь UI-тестів `TC-017` і `TC-019`:* причина полягає не в дефекті логіки переказу чи відкриття рахунку, а в зміні конфігурації зовнішнього публічного стенду `parabank.parasoft.com` (початковий баланс автоматично створеного рахунку після реєстрації змінився на стенді з `$1500.00` на `$515.50`, тоді як допоміжний метод `initialAccount()` перевіряє фіксоване значення `$1500.00`). Рекомендація з усунення зафіксована у протоколі рев'ю [`docs/sprint4/review.md`](review.md).
+- ## UI-сценарії (WebDriver) — повний перелік у `docs/sprint4/ui-scenarios.md`
+
+| TC (спринт 3) | Тест-метод | Клас | Автор | Рецензент | Статус |
+|---|---|---|---|---|---|
+| TC-005 (F-10, F-20, F-40) | `validLoginOpensAccountOverview` | `ParaBankTransfersUiTest` | Фризюк Денис (@someoq) / команда | Лапінський Вадим (@lapinskyivadym) | ✅ Passed |
+| TC-035 (F-120) | `logoutProtectsOverview` | `ParaBankTransfersUiTest` | Фризюк Денис (@someoq) / команда | Лапінський Вадим (@lapinskyivadym) | ✅ Passed |
+| TC-017 (F-60) | `savingsAccountReceivesOpeningDeposit` | `ParaBankTransfersUiTest` | Мельниченко Артемій / команда | Лапінський Вадим (@lapinskyivadym) | ❌ Failed *(зміна балансу на стенді з $1500.00 на $515.50)* |
+| TC-019 (F-70) | `transfersOneCentBetweenOwnAccounts` | `ParaBankTransfersUiTest` | Мельниченко Артемій / команда | Лапінський Вадим (@lapinskyivadym) | ❌ Failed *(зміна балансу на стенді з $1500.00 на $515.50)* |
+| TC-006 (F-40, F-50) | `accountsOverviewAndAccountDetailsFilter` | `AdditionalCabinetUiTests` | Обозюк Олександр (@oboziuk) | Лапінський Вадим (@lapinskyivadym) | ✅ Passed *(очікує контрольний прогін)* |
+| TC-017-SAV (F-60) | `openNewAccountSuccessfully` | `AdditionalCabinetUiTests` | Обозюк Олександр (@oboziuk) | Лапінський Вадим (@lapinskyivadym) | ✅ Passed *(очікує контрольний прогін)* |
+| TC-019-ERR (F-70, GUI-50) | `invalidTransferAmountShowsValidationError` | `AdditionalCabinetUiTests` | Обозюк Олександр (@oboziuk) | Лапінський Вадим (@lapinskyivadym) | ✅ Passed *(очікує контрольний прогін)* |
+
+*Пояснення до падінь UI-тестів `TC-017` і `TC-019`:* причина полягає не в дефекті логіки переказу чи відкриття рахунку, а в зміні конфігурації зовнішнього публічного стенду `parabank.parasoft.com` (початковий баланс автоматично створеного рахунку після реєстрації змінився на стенді з `$1500.00` на `$515.50`, тоді як допоміжний метод `initialAccount()` перевіряє фіксоване значення `$1500.00`). Рекомендація з усунення зафіксована у протоколі рев'ю [`docs/sprint4/review.md`](review.md).  
