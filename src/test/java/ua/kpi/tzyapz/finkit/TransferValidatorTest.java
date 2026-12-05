@@ -20,7 +20,7 @@ class TransferValidatorTest {
 
     private final TransferValidator validator = new TransferValidator();
 
-    // ==================== BL-40 ====================
+    //==================== BL-40 ====================
 
     @ParameterizedTest
     @CsvSource({
