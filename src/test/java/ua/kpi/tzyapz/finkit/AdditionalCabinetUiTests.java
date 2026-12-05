@@ -1,3 +1,5 @@
+mkdir -p src/test/java/ua/kpi/tzyapz/finkit/ui
+cat << 'EOF' > src/test/java/ua/kpi/tzyapz/finkit/ui/AdditionalCabinetUiTests.java
 package ua.kpi.tzyapz.finkit.ui;
 
 import org.junit.jupiter.api.AfterEach;
@@ -124,3 +126,4 @@ class AdditionalCabinetUiTests {
         assertFalse(errorEl.getText().isBlank());
     }
 }
+EOF
