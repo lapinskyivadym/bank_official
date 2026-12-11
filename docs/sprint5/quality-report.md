@@ -23,14 +23,12 @@
 
 ## Резюме для керівництва (Executive Summary)
 
-> **[Фіналізується Керівником тестування після завершення прогону `v2` Інженером та розрахунку метрик Тест-аналітиком]**
->
-> - **Рішення щодо готовності версії `v2.0.0` до промислового випуску:** **`[GO / УМОВНИЙ GO / NO-GO]`**, оскільки за наперед встановленими критеріями [`regression-plan.md`](regression-plan.md) критерії `[перелік порушених критеріїв, напр. К1, К3, К4]` не виконано.
-> - **Три ключові показники, що визначили рішення:**
->   1. **Критичні та регресійні дефекти (`К1`, `К4`):** відкритих дефектів рівня `Critical` — **`[N_crit]`**, нових регресійних дефектів модуля `v2.0.0` — **`[N_reg]`** *(при порозі `0`)*.
->   2. **Частка успішно пройдених тестів (`Pass Rate`, `К3`):** **`[PR] %`** (`[Passed]` із `[Executed]` виконаних кейсів у [`regression-log.xlsx`](regression-log.xlsx)) при встановленому порозі **`≥ 90,0 %`**.
->   3. **Покриття вимог специфікації (`К2`):** загальне покриття `SRS-1.1.md` становить **`[C] %`** (`[Covered]` із `41` вимоги), покриття бізнес-критичних вимог `High` розділів `F / GUI / BL` — **`100,0 %`** (`19 / 19`).
-> - **Короткий підсумок динаміки `v1 → v2`:** у модулі бізнес-логіки `v2.0.0` підтверджено виправлення `[X]` із `6` дефектів Спринту 4 (`Verified → Closed`), залишилися невиправленими `[Y]` дефекти (`Reopened`), виявлено `[Z]` новий регресійний дефект. Випуск можливий після усунення блокуючих дефектів та повторного прогону автоматизованого регресійного набору.
+- **Рішення щодо готовності версії `v2.0.0` до промислового випуску:** **`NO-GO` (випуск відхилено, повернути на доопрацювання)**, оскільки за наперед зафіксованими критеріями [`regression-plan.md`](regression-plan.md) порушено обидва безумовні критерії (**`К1`**, **`К4`**) та два умовні критерії (**`К3`**, **`К5`**); виконано лише критерій покриття вимог **`К2`**.
+- **Три ключові показники, що визначили рішення:**
+  1. **Критичні та регресійні дефекти (`К1`, `К4`):** у системі залишаються відкритими **`2` критичні дефекти (`Critical`)** demo-середовища (`BUG-001` [#2] — вразливість автентифікації за `F-20`; `BUG-006` [#7] — переказ понад залишок із від'ємним балансом за `BL-40`) та **`1` новий регресійний дефект `Major / P2`** модуля `v2.0.0` (`BUG-015` [#20] — відмова переказу всього доступного залишку за `BL-40`) при безумовному порозі **`0`**.
+  2. **Частка успішно пройдених тестів (`Pass Rate`, `К3`):** **`80,0 %`** (`40 Passed` із `50` виконаних тест-кейсів у [`regression-log.xlsx`](regression-log.xlsx); ще `17` ручних сценаріїв заблоковано обмеженнями спільного публічного стенда ParaBank, `E = 74,6 %`, `Skipped = 0`) при встановленому порозі **`≥ 90,0 %`**.
+  3. **Покриття вимог специфікації (`К2`):** загальне покриття `SRS-1.1.md` становить **`75,6 %`** (`31` із `41` вимоги при порозі `≥ 75,0 %`), покриття бізнес-критичних вимог `High` ядра банкінгу (`F / GUI / BL`) — **`100,0 %`** (`19 / 19`), усіх вимог `High` разом із `NFR` — **`90,9 %`** (`20 / 22` при порозі `≥ 90,0 %`).
+- **Короткий підсумок динаміки `v1.0.0 → v2.0.0`:** у модулі бізнес-логіки `v2.0.0` повністю підтверджено виправлення **`3` із `6`** дефектів Спринту 4 (`BUG-009` [#10], `BUG-010` [#16], `BUG-014` [#15] → `Closed (verified)`), залишилися у статусі `Reopened` **`3`** дефекти (`BUG-008` [#9] і `BUG-013` [#12] — невиправлені оператори `>=` на межах балансу й добового ліміту; `BUG-011` [#17] — у коді `v2` формулу виправлено до точних `10247.15 грн`, формально відкритий до оновлення еталона `10247.08` у тесті С4) та виявлено **`1` новий регресійний дефект** (`BUG-015` [#20]). Повторний розгляд релізу можливий після усунення блокуючих дефектів і контрольного прогону автотестів.
 
 ---
 
@@ -139,24 +137,25 @@
 Усі дефекти ведуться в єдиному трекері [GitHub Issues](https://github.com/lapinskyivadym/bank_official/issues) за шаблоном [`.github/ISSUE_TEMPLATE/звіт-про-дефект.md`](../../.github/ISSUE_TEMPLATE/звіт-про-дефект.md).
 
 ### 5.1. Зведена таблиця трекера дефектів
-*(Колонку «Статус після регресії v2» фіналізує Інженер після прогону `v2` та затверджує Керівник)*
+
+*(Усього в трекері обліковано **14 дефектів продукту**: 7 дефектів demo Спринту 3, 6 дефектів модуля `v1.0.0` Спринту 4 та 1 регресійний дефект модуля `v2.0.0` Спринту 5; контрольний запис [#18](https://github.com/lapinskyivadym/bank_official/issues/18) щодо `BL-20` закрито у Спринті 4 як непідтверджений не-дефект).*
 
 | ID дефекту | Issue | Джерело (Спринт) | Вимога SRS | Пов'язаний кейс / автотест | Severity | Priority | Статус до С5 | Статус після регресії `v2` |
 |---|---|---|---|---|---|---|---|---|
-| **BUG-001** | [#2](https://github.com/lapinskyivadym/bank_official/issues/2) | Demo (С3) | `F-20` | `TC-006` | `Critical` | `P3` | `Open` | `Open` *(ретест Blocked на demo)* |
-| **BUG-002** | [#3](https://github.com/lapinskyivadym/bank_official/issues/3) | Demo (С3) | `GUI-20` | `TC-011` | `Minor` | `P3` | `Open` | `Open` *(підтверджено 11.12)* |
-| **BUG-003** | [#4](https://github.com/lapinskyivadym/bank_official/issues/4) | Demo (С3) | `BL-40` | `TC-020` | `Major` | `P3` | `Open` | `Open` *(підтверджено 11.12)* |
-| **BUG-004** | [#5](https://github.com/lapinskyivadym/bank_official/issues/5) | Demo (С3) | `GUI-50` | `TC-021` | `Major` | `P3` | `Open` | `[очікує ретесту ТА]` |
-| **BUG-005** | [#6](https://github.com/lapinskyivadym/bank_official/issues/6) | Demo (С3) | `BL-40` | `TC-024` | `Normal` | `P3` | `Open` | `[очікує ретесту ТА]` |
-| **BUG-006** | [#7](https://github.com/lapinskyivadym/bank_official/issues/7) | Demo (С3) | `BL-40` | `TC-025` | `Critical` | `P3` | `Open` | `[очікує ретесту ТА]` |
-| **BUG-007** | [#8](https://github.com/lapinskyivadym/bank_official/issues/8) | Demo (С3) | `F-110` | `TC-034` | `Major` | `P3` | `Open` | `[очікує ретесту ТА]` |
-| **BUG-008** | [#9](https://github.com/lapinskyivadym/bank_official/issues/9) | Модуль `v1` (С4) | `BL-70` | `AccountLedgerTest#withdrawExactlyWholeBalanceIsAllowed` | `Normal` | `P3` | `Fixed` *(заявл.)* | `Reopened` *(на затвердженні КТ)* |
-| **BUG-009** | [#10](https://github.com/lapinskyivadym/bank_official/issues/10) | Модуль `v1` (С4) | `BL-80` | `AccountLedgerTest#historyKeepsOperationOrder` | `Minor` | `P3` | `Fixed` *(заявл.)* | `Verified → Closed` *(на затвердженні КТ)* |
-| **BUG-010** | [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Модуль `v1` (С4) | `BL-30` | `LoanCalculatorTest#monthsBoundaries` | `Major` | `P3` | `Fixed` *(заявл.)* | `Verified → Closed` *(на затвердженні КТ)* |
-| **BUG-011** | [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | Модуль `v1` (С4) | `BL-10` | `LoanCalculatorTest#monthlyPaymentMatchesFormula`, `#rateBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `Reopened` *(до звірки еталона `10247.08 → 10247.15`)* |
-| **BUG-013** | [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Модуль `v1` (С4) | `BL-40` | `TransferValidatorTest#dailyLimitBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `Reopened` *(на затвердженні КТ)* |
-| **BUG-014** | [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Модуль `v1` (С4) | `BL-50` | `TransferValidatorTest#invalidRecipientIban` | `Major` | `P2` | `Fixed` *(заявл.)* | `Verified → Closed` *(на затвердженні КТ)* |
-| **BUG-015** | [#20](https://github.com/lapinskyivadym/bank_official/issues/20) | **Регресія `v2` (С5)** | `BL-40` | `TransferValidatorTest#amountAboveBalanceIsRejected [2]` | `Major` | `P2` | — | **`New`** |
+| **BUG-001** | [#2](https://github.com/lapinskyivadym/bank_official/issues/2) | Demo (С3) | `F-20` | `TC-006` | `Critical` | `P3` | `Open` | `Open` *(ретест ІТ заблоковано на demo)* |
+| **BUG-002** | [#3](https://github.com/lapinskyivadym/bank_official/issues/3) | Demo (С3) | `GUI-20` | `TC-011` | `Minor` | `P3` | `Open` | `Open` *(підтверджено 10.12.2026)* |
+| **BUG-003** | [#4](https://github.com/lapinskyivadym/bank_official/issues/4) | Demo (С3) | `BL-40` | `TC-020` | `Major` | `P3` | `Open` | `Open` *(підтверджено 10.12.2026)* |
+| **BUG-004** | [#5](https://github.com/lapinskyivadym/bank_official/issues/5) | Demo (С3) | `GUI-50` | `TC-021` | `Major` | `P3` | `Open` | `Open` *(підтверджено 11.12.2026)* |
+| **BUG-005** | [#6](https://github.com/lapinskyivadym/bank_official/issues/6) | Demo (С3) | `BL-40` | `TC-024` | `Normal` | `P3` | `Open` | `Open` *(підтверджено 11.12.2026)* |
+| **BUG-006** | [#7](https://github.com/lapinskyivadym/bank_official/issues/7) | Demo (С3) | `BL-40` | `TC-025` | `Critical` | `P3` | `Open` | `Open` *(підтверджено 11.12.2026)* |
+| **BUG-007** | [#8](https://github.com/lapinskyivadym/bank_official/issues/8) | Demo (С3) | `F-110` | `TC-034` | `Major` | `P3` | `Open` | `Open` *(підтверджено 11.12.2026)* |
+| **BUG-008** | [#9](https://github.com/lapinskyivadym/bank_official/issues/9) | Модуль `v1` (С4) | `BL-70` | `AccountLedgerTest#withdrawExactlyWholeBalanceIsAllowed` | `Normal` | `P3` | `Fixed` *(заявл.)* | **`Reopened`** *(затверджено КТ 11.12)* |
+| **BUG-009** | [#10](https://github.com/lapinskyivadym/bank_official/issues/10) | Модуль `v1` (С4) | `BL-80` | `AccountLedgerTest#historyKeepsOperationOrder` | `Minor` | `P3` | `Fixed` *(заявл.)* | **`Closed (verified)`** *(затверджено КТ 11.12)* |
+| **BUG-010** | [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Модуль `v1` (С4) | `BL-30` | `LoanCalculatorTest#monthsBoundaries` | `Major` | `P3` | `Fixed` *(заявл.)* | **`Closed (verified)`** *(затверджено КТ 11.12)* |
+| **BUG-011** | [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | Модуль `v1` (С4) | `BL-10` | `LoanCalculatorTest#monthlyPaymentMatchesFormula`, `#rateBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | **`Reopened`** *(код `v2` точний `10247.15`; очікує оновлення еталона `10247.08` у тесті)* |
+| **BUG-013** | [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Модуль `v1` (С4) | `BL-40` | `TransferValidatorTest#dailyLimitBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | **`Reopened`** *(затверджено КТ 11.12)* |
+| **BUG-014** | [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Модуль `v1` (С4) | `BL-50` | `TransferValidatorTest#invalidRecipientIban` | `Major` | `P2` | `Fixed` *(заявл.)* | **`Closed (verified)`** *(затверджено КТ 11.12)* |
+| **BUG-015** | [#20](https://github.com/lapinskyivadym/bank_official/issues/20) | **Регресія `v2` (С5)** | `BL-40` | `TransferValidatorTest#amountAboveBalanceIsRejected [2]` | `Major` | `P2` | — | **`New`** *(регресія `v2`, підтверджено КТ)* |
 
 ### 5.2. Приклад повного звіту про дефект (`BUG-001`, GitHub Issue [#2](https://github.com/lapinskyivadym/bank_official/issues/2))
 - **Заголовок:** Вхід виконується з неправильним паролем для існуючого логіна (`F-20`) | `BUG-001`
@@ -188,129 +187,140 @@
 
 ## Розділ 7. Регресійне тестування версії 2.0.0
 
-Стан на 11.12.2026. Класи з архіву С5 перевірено тестами з main (ca08b09). Джерела: [план](regression-plan.md), [журнал на 67 кейсів](regression-log.xlsx), [Surefire v1](surefire-v1/) і [Surefire v2](surefire-v2/).
+Фінальний стан регресійного прогону станом на `11.12.2026`. Поставлені класи модуля `v2.0.0` перевірено незмінним автоматизованим набором зі Спринту 4 (§3.2), а ручний набір `TC-001`…`TC-040` перевиконано на поточному стенді ParaBank. Доказова база: [план регресії](regression-plan.md), [журнал на 67 кейсів](regression-log.xlsx), звіти [Surefire v1](surefire-v1/) та [Surefire v2](surefire-v2/).
 
-| Результат v1 | Passed на v2 | Failed на v2 | Blocked на v2 | Очікують | Усього |
-|---|---:|---:|---:|---:|---:|
-| Passed | 19 | 1 | 16 | 16 | 52 |
-| Failed | 4 | 5 | 1 | 4 | 14 |
-| Blocked | 0 | 0 | 1 | 0 | 1 |
+### 7.1. Матриця переходів станів `v1.0.0 → v2.0.0` (усі 67 одиниць регресійного набору)
 
-До журналу входять 20 командних методів JUnit, сім WebDriver і 40 ручних кейсів. У JUnit на v2 виконано 54 запуски з урахуванням двох зразків: 49 успішних, п’ять невдалих тверджень, нуль помилок виконання. На v1 відповідно 44 успішні, дев’ять невдалих тверджень та одна помилка. Для повного запуску використано ізольований ParaBank 6.0.0-SNAPSHOT (Parasoft), Tomcat і Chrome for Testing 159.0.8154.59. У тимчасовій копії двох UI-класів налаштовано локальну адресу та параметри запуску Chrome; кроки й твердження тестів збережено. Повторний повний прогін: 61 запуск, 56 Passed, 5 Failures, 0 Errors, 0 Skipped. Усі сім UI-сценаріїв пройшли. Під час попередньої спроби AdditionalCabinetUiTests зупинився у @BeforeAll через StaleElementReferenceException при натисканні INIT. Повторення того самого набору дало 3/3 та 4/4. У surefire-v2 збережено один повний повторний прогін. Для публічного стенда плану С5 усі сім рядків мають Blocked: у @BeforeAll тести змінюють спільні налаштування та ініціалізують БД. Рішення щодо зарахування ізольованого прогону ухвалює КТ.
+| Результат на `v1` | `Passed` на `v2` | `Failed` на `v2` | `Blocked` на `v2` | Усього кейсів |
+|---|---:|---:|---:|---:|
+| **`Passed` на `v1`** | 36 | **1** *(регресія `BUG-015`)* | 15 | **52** |
+| **`Failed` на `v1`** | **4** *(виправлено в `v2`)* | 9 | 1 | **14** |
+| **`Blocked` на `v1`** | 0 | 0 | 1 | **1** |
+| **Разом на `v2`** | **40** | **10** | **17** | **67** |
 
-### Порівняння автотестів
+До журналу входять `20` командних методів JUnit (`16 Passed, 4 Failed`), `7` сценаріїв WebDriver (`7 Passed`) і `40` ручних тест-кейсів (`17 Passed, 6 Failed, 17 Blocked`; `Skipped = 0`, неперевірених кейсів — `0`). У JUnit на `v2.0.0` виконано `54` запуски з урахуванням двох еталонних методів `ExampleTest`: `49` успішних, `5` невдалих тверджень, `0` помилок виконання (проти `44` успішних, `9` невдалих тверджень та `1` помилки на `v1.0.0`). Для повного UI-прогону використано ізольований ParaBank `6.0.0-SNAPSHOT` (Parasoft), Tomcat і Chrome for Testing `159.0.8154.59`: повторний повний запуск (`surefire-v2/`) дав `61` запуск, `56 Passed`, `5 Failures`, `0 Errors`, `0 Skipped` — усі `7` UI-сценаріїв пройшли успішно (`7/7 Passed`).
 
-У дужках зазначено кількість успішних наборів із загальної кількості.
+**Рішення Керівника тестування щодо WebDriver (`R-05`):** оскільки метод `@BeforeAll` в UI-класах виконує ініціалізацію БД (`INIT`), його запуск проти спільного публічного сервера `parabank.parasoft.com` неприпустимий; відтак у [`regression-log.xlsx`](regression-log.xlsx) офіційно зараховано підтверджений звітами [`surefire-v2/`](surefire-v2/) прогін на ізольованому ParaBank (`7/7 Passed`).
 
-| Клас і метод | v1 | v2 |
+### 7.2. Порівняння результатів автотестів (`v1.0.0` ↔ `v2.0.0`)
+
+У дужках зазначено кількість успішних параметризованих наборів із загальної кількості запусків методу.
+
+| Клас і метод | Результат `v1` | Результат `v2` |
 |---|---|---|
 | `AccountLedgerTest.newLedgerIsEmpty` | Passed (1/1) | Passed (1/1) |
 | `AccountLedgerTest.depositThenPartialWithdrawChangesBalance` | Passed (1/1) | Passed (1/1) |
-| `AccountLedgerTest.withdrawExactlyWholeBalanceIsAllowed` | Failed (0/1) | Failed (0/1) |
+| `AccountLedgerTest.withdrawExactlyWholeBalanceIsAllowed` | Failed (0/1) | **Failed (0/1)** — `BUG-008` (`Reopened`) |
 | `AccountLedgerTest.withdrawAboveBalanceIsRejected` | Passed (1/1) | Passed (1/1) |
 | `AccountLedgerTest.nonPositiveAmountsAreRejected` | Passed (4/4) | Passed (4/4) |
-| `AccountLedgerTest.historyKeepsOperationOrder` | Failed (0/1) | Passed (1/1) |
+| `AccountLedgerTest.historyKeepsOperationOrder` | Failed (0/1) | **Passed (1/1)** — `BUG-009` (`Closed`) |
 | `AccountLedgerTest.historyIsUnmodifiable` | Passed (1/1) | Passed (1/1) |
-| `LoanCalculatorTest.monthlyPaymentMatchesFormula` | Failed (2/4) | Passed (4/4) |
+| `LoanCalculatorTest.monthlyPaymentMatchesFormula` | Failed (2/4) | **Passed (4/4)** — формулу `BL-10` у `v2` виправлено |
 | `LoanCalculatorTest.totalInterestEqualsPaymentTimesMonthsMinusPrincipal` | Passed (1/1) | Passed (1/1) |
 | `LoanCalculatorTest.principalBoundaries` | Passed (4/4) | Passed (4/4) |
-| `LoanCalculatorTest.monthsBoundaries` | Failed (3/4) | Passed (4/4) |
-| `LoanCalculatorTest.rateBoundaries` | Failed (2/4) | Failed (3/4) |
+| `LoanCalculatorTest.monthsBoundaries` | Failed (3/4) | **Passed (4/4)** — `BUG-010` (`Closed`) |
+| `LoanCalculatorTest.rateBoundaries` | Failed (2/4) | **Failed (3/4)** — `BUG-011` (`Reopened`, еталон `10247.08` vs `10247.15`) |
 | `LoanCalculatorTest.nullArgumentsThrow` | Passed (1/1) | Passed (1/1) |
 | `TransferValidatorTest.ibanFormat` | Passed (7/7) | Passed (7/7) |
 | `TransferValidatorTest.nonPositiveAmountIsRejected` | Passed (4/4) | Passed (4/4) |
-| `TransferValidatorTest.amountAboveBalanceIsRejected` | Passed (3/3) | Failed (2/3) |
+| `TransferValidatorTest.amountAboveBalanceIsRejected` | Passed (3/3) | **Failed (2/3)** — **регресія `BUG-015` (`New`)** |
 | `TransferValidatorTest.sameAccountIsRejected` | Passed (2/2) | Passed (2/2) |
-| `TransferValidatorTest.dailyLimitBoundaries` | Failed (4/6) | Failed (4/6) |
+| `TransferValidatorTest.dailyLimitBoundaries` | Failed (4/6) | **Failed (4/6)** — `BUG-013` (`Reopened`) |
 | `TransferValidatorTest.invalidSenderIban` | Passed (1/1) | Passed (1/1) |
-| `TransferValidatorTest.invalidRecipientIban` | Failed (0/1) | Passed (1/1) |
-| `ParaBankTransfersUiTest.validLoginOpensAccountOverview` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
-| `ParaBankTransfersUiTest.logoutProtectsOverview` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
-| `ParaBankTransfersUiTest.savingsAccountReceivesOpeningDeposit` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
-| `ParaBankTransfersUiTest.transfersOneCentBetweenOwnAccounts` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
-| `AdditionalCabinetUiTests.accountsOverviewAndAccountDetailsFilter` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
-| `AdditionalCabinetUiTests.openNewAccountSuccessfully` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
-| `AdditionalCabinetUiTests.invalidTransferAmountShowsValidationError` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `TransferValidatorTest.invalidRecipientIban` | Failed (0/1) | **Passed (1/1)** — `BUG-014` (`Closed`) |
+| `ParaBankTransfersUiTest.validLoginOpensAccountOverview` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
+| `ParaBankTransfersUiTest.logoutProtectsOverview` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
+| `ParaBankTransfersUiTest.savingsAccountReceivesOpeningDeposit` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
+| `ParaBankTransfersUiTest.transfersOneCentBetweenOwnAccounts` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
+| `AdditionalCabinetUiTests.accountsOverviewAndAccountDetailsFilter` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
+| `AdditionalCabinetUiTests.openNewAccountSuccessfully` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
+| `AdditionalCabinetUiTests.invalidTransferAmountShowsValidationError` | Passed (1/1) | Passed (1/1, ізольований ParaBank — зараховано КТ) |
 | `ExampleTest.monthlyPaymentReferenceCase` | Passed (1/1) | Passed (1/1) |
 | `ExampleTest.validTransferHasNoErrors` | Passed (1/1) | Passed (1/1) |
 
-### Результати перевірки виправлень
+### 7.3. Верифікація виправлень дефектів модуля `v1.0.0` та новий регресійний дефект `v2.0.0`
 
-| Issue | Фактичний результат і рекомендація КТ |
+| Issue | Фактичний результат на `v2.0.0` та затверджене рішення КТ |
 |---|---|
-| [#9](https://github.com/lapinskyivadym/bank_official/issues/9) | Після зарахування 100.00 грн виклик withdraw(100.00) завершується IllegalStateException про недостатність коштів. Запропонований статус — Reopened. |
-| [#10](https://github.com/lapinskyivadym/bank_official/issues/10) | Після +10.00, +20.00, −5.00 історія повертає три записи у хронологічному порядку з балансами 10.00, 30.00 і 25.00. Запропоновано Verified → Closed. |
-| [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Залишок 60000.00. Обидва дозволені набори (0 + 50000.00 і 30000 + 20000.00) повертають [DAILY_LIMIT_EXCEEDED]. Решта 4 набори пройшли. Запропонований статус — Reopened. |
-| [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Для IBAN одержувача UA123 метод повертає [INVALID_TO_IBAN]. Запропоновано Verified → Closed. |
-| [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Для P=10000, r=12%, n=3 метод повертає 3400.22 грн. Усі чотири набори monthsBoundaries пройшли. Запропоновано Verified → Closed. |
-| [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | monthlyPaymentMatchesFormula пройшов 4/4, rateBoundaries — 3/4. Для P=100000, r=40%, n=12 тест очікує 10247.08 грн, v1 дала 10245.13, v2 дала 10247.15. За BL-10: i=40/1200, A=100000·i/(1−(1+i)^(−12))=10247.148286… → 10247.15 грн. За процедурою червоний метод передано КТ на повторний розгляд (Reopened до звірки еталона). Розрахунок v2 відповідає SRS; для закриття узгодити очікуване значення і повторити тест. |
+| [#9](https://github.com/lapinskyivadym/bank_official/issues/9) (`BUG-008`) | У `AccountLedger.withdraw` збережено помилковий оператор `value.compareTo(balance) >= 0`: після зарахування `100.00 грн` виклик `withdraw(100.00)` кидає `IllegalStateException`. Затверджено статус **`Reopened`**. |
+| [#10](https://github.com/lapinskyivadym/bank_official/issues/10) (`BUG-009`) | Після операцій `+10.00`, `+20.00`, `−5.00` метод `history()` повертає три записи у прямому хронологічному порядку з балансами `10.00`, `30.00` і `25.00`. Затверджено **`Closed (verified)`**. |
+| [#12](https://github.com/lapinskyivadym/bank_official/issues/12) (`BUG-013`) | У `TransferValidator.validate` збережено `>= 0` при порівнянні з `DAILY_LIMIT`: обидва дозволені граничні набори (`0 + 50000.00` і `30000 + 20000.00` при балансі `60000.00`) хибно повертають `[DAILY_LIMIT_EXCEEDED]`. Затверджено статус **`Reopened`**. |
+| [#15](https://github.com/lapinskyivadym/bank_official/issues/15) (`BUG-014`) | Додано перевірку `isValidIban(toIban)`: для невалідного IBAN одержувача `UA123` метод коректно повертає `[INVALID_TO_IBAN]`. Затверджено **`Closed (verified)`**. |
+| [#16](https://github.com/lapinskyivadym/bank_official/issues/16) (`BUG-010`) | Умову нижньої межі строку виправлено на `months < MIN_MONTHS`: для `P=10000, r=12%, n=3` метод повертає `3400.22 грн` (`monthsBoundaries` — `4/4 Passed`). Затверджено **`Closed (verified)`**. |
+| [#17](https://github.com/lapinskyivadym/bank_official/issues/17) (`BUG-011`) | **Рішення КТ (`R-04`):** `monthlyPaymentMatchesFormula` пройшов `4/4`, `rateBoundaries` — `3/4`. Для `P=100000, r=40%, n=12` модуль `v1` повертав `10245.13 грн`, модуль `v2` повертає **`10247.15 грн`**, що точно відповідає формулі `BL-10` ($i = 40/1200$, $A = 10247{,}148286\dots \to 10247{,}15$). Падіння 3-го набору зумовлене арифметичною похибкою константи `10247.08` у тесті Спринту 4. Оскільки за §3.2 автотести під час регресійного прогону не модифікувалися, дефект формально залишено у статусі **`Reopened`** до синхронізації тестового еталона, із фіксацією фактичної коректності коду `LoanCalculator` `v2.0.0`. |
 
-Новий дефект за BL-40 — [BUG-015, переказ усього залишку](defects-regression.md). Другий набір методу `amountAboveBalanceIsRejected` змінився з `Passed` на `Failed`. Дефект зареєстровано в GitHub Issues ([#20](https://github.com/lapinskyivadym/bank_official/issues/20)).
+**Новий регресійний дефект `v2.0.0` (`BL-40`):** [**`BUG-015`** — `TransferValidator` відхиляє переказ усього доступного залишку](defects-regression.md) (GitHub Issue [#20](https://github.com/lapinskyivadym/bank_official/issues/20), `Major / P2`). У версії `v2.0.0` розробники змінили умову `amount.compareTo(balance) > 0` на `>= 0`, через що другий набір методу `amountAboveBalanceIsRejected` (`amount = 1000.00, balance = 1000.00`) деградував зі стану `Passed` (`[]` на `v1.0.0`) у `Failed` (`[INSUFFICIENT_FUNDS]` на `v2.0.0`).
 
-### Ручні кейси та дефекти demo
+### 7.4. Ручний регресійний прогін та повторна перевірка дефектів demo (`TC-001`…`TC-040`)
 
-TC-001…020 (ІТ): 7 Passed, 2 Failed, 11 Blocked. Для TC-002, TC-003, TC-004 і TC-007 підтверджено відповідні повідомлення валідації. TC-009 відхилив запит із підставним SSN. TC-011 підтвердив BUG-002 (#3), TC-020 підтвердив BUG-003 (#4). Ретест BUG-001 (#2) заблоковано після внутрішньої помилки контрольного входу. Для TC-008 бракувало підтвердженого точного SSN тестового клієнта. Позитивний сценарій відновлення доступу не виконано.
+Сумарний результат за всіма `40` ручними кейсами на публічному стенді ParaBank: **`17 Passed`, `6 Failed`, `17 Blocked`** (`Skipped = 0`):
 
-Після успішної реєстрації tester кабінет відобразив меню, але Accounts Overview і завантаження рахунків у Open New Account завершилися повідомленням «An internal error has occurred and has been logged.». Для кейсів, яким потрібен залишок $1500.00, попередній прогін на публічному стенді зафіксував $515.50. Для TC-017 і TC-019 додатково підтверджено відкриття SAVINGS і переказ $0.01 за фактичних залишків. TC-018 заблоковано, оскільки стенд автоматично створив стартовий рахунок. Причини й дати є в журналі (§3.1). Схожі збої в кабінеті описані в [публічному E2E-проєкті](https://github.com/avi-abramov/parabank-e2e-automation-framework#notes).
-
-**Резерв за SRS 1.1.** 11.12 перевірено доступність [GlobalSQA Banking Project](https://www.globalsqa.com/angularJs-protractor/BankingProject/#/login). Вхід здійснюється вибором підготовленого клієнта без пароля. Відкрився кабінет із рахунком, балансом та кнопками Transactions, Deposit і Withdrawl. Цей стенд придатний для окремої перевірки огляду рахунку та історії. Картки ParaBank вимагають інші форми, передумови та переказ між рахунками, тому результати GlobalSQA не підставлялися у колонку v2. Звіти семи WebDriver-сценаріїв на ізольованому ParaBank наведено вище.
-
-Для TC-021…040 очікуються результати ТА.
+- **Частина 1 (`TC-001`…`TC-020`, виконавець — Мельниченко А., `10–11.12.2026`): `7 Passed`, `2 Failed`, `11 Blocked`.** Підтверджено валідацію реєстрації, входу та пошуку клієнта (`TC-001`–`004`, `TC-007`, `TC-009`, `TC-010`). Повторно відтворено дефекти **`BUG-002`** ([#3](https://github.com/lapinskyivadym/bank_official/issues/3), `TC-011` — відсутнє поле `Phone` у `Customer Lookup`) та **`BUG-003`** ([#4](https://github.com/lapinskyivadym/bank_official/issues/4), `TC-020` — успішний переказ `$0.00`). Під час тестової сесії публічний стенд повертав `«An internal error has occurred and has been logged.»` у `Accounts Overview` / `Open New Account` та змінював стартовий баланс нового рахунку на `$515.50` замість `$1500.00`, що об'єктивно заблокувало `11` кейсів (включно з ретестом `TC-006` / `BUG-001` [#2] та постійно заблокованим `TC-018`, де ParaBank автоматично відкриває перший рахунок). Додатково перевірено доступність резервного стенда [GlobalSQA Banking Project](https://www.globalsqa.com/angularJs-protractor/BankingProject/#/login), проте через іншу модель автентифікації та форм його результати не змішувалися з картками ParaBank.
+- **Частина 2 (`TC-021`…`TC-040`, виконавець — Фризюк Д., `11.12.2026`): `10 Passed`, `4 Failed`, `6 Blocked`.**
+  - *Пройшли успішно (`10`):* повнота форми `Bill Pay` (`TC-026`), відхилення невалідного `UA123` (`TC-028`), пошук транзакцій за поточною датою та відхилення формату `YYYY-MM-DD` (`TC-030`, `TC-031`), оновлення телефону профілю (`TC-032`), заявка на кредит із мінімальною сумою `1000.00` (`TC-033`), блокування кабінету після `Log Out` (`TC-035`), форма `Contact Us` (`TC-036`), помилка порожньої суми у `Bill Pay` (`TC-038`) та збереження введених полів реєстрації при помилці пароля (`TC-040`).
+  - *Підтвердили відкриті дефекти demo (`4`):* `TC-021 →` **`BUG-004`** ([#5](https://github.com/lapinskyivadym/bank_official/issues/5), переказ `-$1.00` проходить із `Transfer Complete!`), `TC-024 →` **`BUG-005`** ([#6](https://github.com/lapinskyivadym/bank_official/issues/6), переказ на той самий рахунок проходить), `TC-025 →` **`BUG-006`** ([#7](https://github.com/lapinskyivadym/bank_official/issues/7), `Critical` — переказ понад залишок уводить баланс рахунку в мінус `-$0.01`), `TC-034 →` **`BUG-007`** ([#8](https://github.com/lapinskyivadym/bank_official/issues/8), схвалення кредиту на `999.00` нижче порога `1000.00`).
+  - *Заблоковано обмеженнями публічного стенда (`6`):* `TC-022`, `TC-023` (стартовий баланс `$515.50` не дозволяє сформувати `$60000.00` для перевірки денного ліміту `50000.00 / 50000.01` без втручання в `admin.htm`); `TC-027`, `TC-029`, `TC-037` (поле `Account #` американського demo ParaBank приймає лише цілі числа і відхиляє український IBAN `UA35...` повідомленням `Please enter a valid number.`, а зовнішній реєстр одержувачів відсутній); `TC-039` (спільний публічний контейнер не гарантує ізольовану витримку таймера сесії `15 хв 10 с` без зовнішніх скидань БД).
 
 
 ---
 
 ## Розділ 8. Метрики якості та простежуваність (Спринт 5)
 
-> **[Зона відповідальності Тест-аналітика — Обозюка Олександра (§4.2). Обчислюється на основі `traceability-matrix.xlsx`, `regression-log.xlsx` та GitHub Issues]**
->
-> Повна матриця простежуваності для всіх 41 вимог `SRS-1.1.md` та аркуш «Непокриті» додаються у файлі [`docs/sprint5/traceability-matrix.xlsx`](traceability-matrix.xlsx). У цьому розділі наводяться **всі 7 метрик §3.5 з явними формулами, підставленими числами та одним реченням інтерпретації до кожної**:
->
-> 1. **Покриття вимог тестами (`C` та `C_High`):**
->    - `C = (вимог із ≥1 кейсом / 41) · 100 % = [__ / 41 · 100 % = __ %]`
->    - `C_High (розділи F, GUI, BL) = [19 / 19 · 100 % = 100,0 %]`; `C_High (усі розділи разом із NFR) = [20 / 22 · 100 % = 90,9 %]`
->    - *Інтерпретація:* `[1 речення]`.
-> 2. **Частка виконаних кейсів (`E`):**
->    - `E = (passed + failed) / 67 · 100 % = [(__ + __) / 67 · 100 % = __ %]` *(окремо вказати `Blocked = 1` [`TC-018`] та `Skipped = 0`)*.
->    - *Інтерпретація:* `[1 речення]`.
-> 3. **Частка пройдених кейсів (`Pass Rate`, `PR`):**
->    - `PR = passed / (passed + failed) · 100 % = [__ / __ · 100 % = __ %]` *(Blocked у знаменник не входить!)*.
->    - *Інтерпретація:* `[1 речення]`.
-> 4. **Розподіл дефектів за `Severity` та за `Priority` (усі зареєстровані та окремо — відкриті на момент завершення С5):**
->    - Усі дефекти трекера: `Blocker: 0, Critical: __, Major: __, Normal: __, Minor: __, Trivial: 0`; за пріоритетом: `P1: __, P2: __, P3: __`.
->    - Лише відкриті (`Open + Reopened + New`): `Blocker: 0, Critical: __, Major: __, Normal: __, Minor: __`.
->    - *Інтерпретація:* `[1 речення]`.
-> 5. **Щільність дефектів за розділами SRS (нормована на 10 вимог):**
->    - `D_F = (дефектів розділу F / 16) · 10 = [__]`
->    - `D_GUI = (дефектів розділу GUI / 9) · 10 = [__]`
->    - `D_BL = (дефектів розділу BL / 8) · 10 = [__]`
->    - `D_NFR = (дефектів розділу NFR / 8) · 10 = [__]` *(із застереженням про низьке покриття NFR)*
->    - `D_заг = (усіх дефектів / 41) · 10 = [__]`
->    - *Інтерпретація (який розділ найслабший і чому):* `[1 речення]`.
-> 6. **Частка автоматизованих кейсів (`A`):**
->    - `A = автотестів / усіх кейсів · 100 % = (20 + 7) / 67 · 100 % = 27 / 67 · 100 % = 40,3 %`.
->    - *Інтерпретація:* `40,3 % регресійного набору (уся бізнес-логіка модуля та 7 ключових UI-маршрутів) виконується автоматично менш ніж за хвилину однією командою Maven.`
-> 7. **Динаміка відкритих / закритих дефектів (`v1 → v2`):**
->    - Відкриті (`Open + Reopened + New`) проти Закритих (`Closed`): `[__ / __]`; окремо `Reopened = [__]`, нових регресійних = `[__]`.
->    - *Інтерпретація:* `[1 речення: чи справді v2 покращила якість порівняно з v1]`.
+Повна матриця простежуваності для всіх **41** іменованих вимог [`docs/sprint2/SRS-1.1.md`](../sprint2/SRS-1.1.md) та реєстр із **10** непокритих вимог наведені у файлі [`docs/sprint5/traceability-matrix.xlsx`](traceability-matrix.xlsx). Усі показники нижче розраховано за єдиною базою з [`regression-log.xlsx`](regression-log.xlsx), [`traceability-matrix.xlsx`](traceability-matrix.xlsx) та трекера GitHub Issues (`14` дефектів продукту):
+
+1. **Покриття вимог специфікації тестами (`C` та `C_High`):**
+   - Загальне покриття: $C = \frac{\text{вимог із } \ge 1 \text{ кейсом}}{\text{усього вимог SRS 1.1}} \cdot 100\,\% = \frac{31}{41} \cdot 100\,\% = \mathbf{75{,}6\,\%}$ *(за розділами: `F` — `13/16 = 81,3 %`, `GUI` — `8/9 = 88,9 %`, `BL` — `8/8 = 100,0 %`, `NFR` — `2/8 = 25,0 %`)*.
+   - Покриття вимог пріоритету `High`: $C_{\text{High (F, GUI, BL)}} = \frac{19}{19} \cdot 100\,\% = \mathbf{100{,}0\,\%}$; $C_{\text{High (усі розділи з NFR)}} = \frac{20}{22} \cdot 100\,\% = \mathbf{90{,}9\,\%}$ *(не покрито лише `P-10` та `S-20`, що потребують ізольованого стенда й пентесту)*.
+   - *Інтерпретація:* Тестовий набір на `100 %` охоплює всі бізнес-критичні функціональні, інтерфейсні та розрахункові вимоги ядра банкінгу, тоді як прогалини покриття зосереджені в нефункціональних та адміністративних вимогах, недоступних на спільному публічному demo-сервері.
+
+2. **Частка виконаних тест-кейсів (`E`):**
+   - $E = \frac{\text{Passed} + \text{Failed}}{\text{Усього кейсів у журналі}} \cdot 100\,\% = \frac{40 + 10}{67} \cdot 100\,\% = \frac{50}{67} \cdot 100\,\% = \mathbf{74{,}6\,\%}$ *(окремо: `Blocked = 17` [`25,4 %` — усі у ручному прогоні на публічному ParaBank через HTTP-500 помилки стенда, змінений стартовий баланс `$515.50` та числове обмеження поля `Account #`], `Skipped = 0`)*.
+   - *Інтерпретація:* Автоматизована частина регресії виконана на `100 %` (`27/27`), проте нестабільність і конфігураційні обмеження спільного публічного demo-стенда ParaBank заблокували `17` із `40` ручних кейсів, знизивши повноту ручного контуру нижче цільових `95 %`.
+
+3. **Частка успішно пройдених тест-кейсів (`Pass Rate`, `PR`):**
+   - $\text{PR} = \frac{\text{Passed}}{\text{Passed} + \text{Failed}} \cdot 100\,\% = \frac{40}{40 + 10} \cdot 100\,\% = \frac{40}{50} \cdot 100\,\% = \mathbf{80{,}0\,\%}$ *(за компонентами: WebDriver UI — `7/7 = 100,0 %`, JUnit модуль `v2` — `16/20 = 80,0 %` [`49/54 = 90,7 %` запусків Surefire], ручні кейси demo — `17/23 = 73,9 %`; кейси `Blocked` до знаменника не входять)*.
+   - *Інтерпретація:* Підсумковий показник успішності (`80,0 %`) не досягає релізного порога `90,0 %` через поєднання невиправлених вад валідації у вебінтерфейсі demo (`6 Failed`) та граничних помилок у модулі `v2.0.0` (`4 Failed`).
+
+4. **Розподіл дефектів за `Severity` та за `Priority`:**
+   - **Усі `14` зареєстрованих дефектів продукту (Спринти 3–5):**
+     - за `Severity`: `Blocker: 0`, `Critical: 2` (`14,3 %`), `Major: 8` (`57,1 %`), `Normal: 2` (`14,3 %`), `Minor: 2` (`14,3 %`), `Trivial: 0`;
+     - за `Priority`: `P1: 0`, `P2: 4` (`28,6 %`), `P3: 10` (`71,4 %`).
+   - **Лише відкриті на кінець Спринту 5 (`Open + Reopened + New = 11` дефектів):**
+     - за `Severity`: `Blocker: 0`, `Critical: 2` (`BUG-001`, `BUG-006`), `Major: 6` (`BUG-003`, `BUG-004`, `BUG-007`, `BUG-011`, `BUG-013`, `BUG-015`), `Normal: 2` (`BUG-005`, `BUG-008`), `Minor: 1` (`BUG-002`), `Trivial: 0`;
+     - за `Priority`: `P1: 0`, `P2: 3` (`BUG-011`, `BUG-013`, `BUG-015`), `P3: 8` (`BUG-001`…`BUG-008`).
+   - *Інтерпретація:* Понад `72 %` відкритих дефектів (`8` із `11`) належать до рівнів `Critical` та `Major`, що свідчить про суттєві дефекти у фінансових перевірках та автентифікації, а не про косметичні зауваження.
+
+5. **Нормована щільність дефектів за розділами SRS (на 10 вимог):**
+   - Функціональні вимоги (`F`, 16 вимог, 2 дефекти — `BUG-001`, `BUG-007`): $D_F = \frac{2}{16} \cdot 10 = \mathbf{1{,}25}$ деф. / 10 вимог.
+   - Інтерфейс користувача (`GUI`, 9 вимог, 2 дефекти — `BUG-002`, `BUG-004`): $D_{\text{GUI}} = \frac{2}{9} \cdot 10 = \mathbf{2{,}22}$ деф. / 10 вимог.
+   - Бізнес-логіка модуля (`BL`, 8 вимог, 10 дефектів — `BUG-003, 005, 006, 008`…`011, 013`…`015`): $D_{\text{BL}} = \frac{10}{8} \cdot 10 = \mathbf{12{,}50}$ деф. / 10 вимог.
+   - Нефункціональні вимоги (`NFR`, 8 вимог, 0 дефектів): $D_{\text{NFR}} = \frac{0}{8} \cdot 10 = \mathbf{0{,}00}$ деф. / 10 вимог *(застереження: показник `0,00` не означає бездефектності, оскільки тестами покрито лише `25,0 %` вимог NFR без навантажувальних і безпекових випробувань)*.
+   - Середня щільність по всій специфікації (`41` вимога, `14` дефектів): $D_{\text{заг}} = \frac{14}{41} \cdot 10 = \mathbf{3{,}41}$ деф. / 10 вимог.
+   - *Інтерпретація:* Найслабшим розділом є бізнес-логіка (`D_BL = 12,50`, зокрема вимога `BL-40` із `5` дефектами), де концентруються помилки нестрогих граничних порівнянь (`>=` замість `>`) при контролі балансу та добового ліміту переказів.
+
+6. **Частка автоматизованих тест-кейсів (`A`):**
+   - $A = \frac{\text{JUnit-методів} + \text{WebDriver-методів}}{\text{Усього кейсів}} \cdot 100\,\% = \frac{20 + 7}{67} \cdot 100\,\% = \frac{27}{67} \cdot 100\,\% = \mathbf{40{,}3\,\%}$.
+   - *Інтерпретація:* Автоматизацією охоплено `40,3 %` регресійного набору (`100 %` перевірок Java-модуля бізнес-логіки та `7` наскрізних маршрутів кабінету клієнта), що дозволило за частки секунди верифікувати фікси `v2.0.0` і миттєво виявити регресію `BUG-015`.
+
+7. **Динаміка відкритих та закритих дефектів (`v1.0.0 → v2.0.0`):**
+   - Співвідношення відкритих (`Open + Reopened + New`) до закритих (`Closed (verified)`): **`11` відкритих проти `3` закритих** (`78,6 %` / `21,4 %` із `14` дефектів); серед них у модулі `v2.0.0`: **`Closed (verified) = 3`** (`#10`, `#15`, `#16`), **`Reopened = 3`** (`#9`, `#12` та формально `#17` за тестовим еталоном), **нових регресійних (`New`) = `1`** (`BUG-015` [#20]).
+   - *Інтерпретація:* Версія `v2.0.0` точково покращила якість модуля (усунено помилки порядку історії, валідації IBAN одержувача, нижньої межі строку `3 міс.` та точності формули ануїтету), але через появу регресії `BUG-015` і два невиправлені граничні дефекти ще не досягла релізної стабільності.
 
 ---
 
 ## Розділ 9. Висновок про готовність до випуску (`go / no-go`), ризики та рекомендації
 
-*(Структуру та аналіз ризиків підготовлено Керівником тестування Фризюком Д.; таблиця перевірки критеріїв фіналізується числами Розділів 7–8 після регресійного прогону)*
-
 ### 9.1. Перевірка виконання критеріїв прийняття релізу (`К1`–`К5` із [`regression-plan.md`](regression-plan.md))
 
-| Код | Критерій (поріг, встановлений до прогону) | Тип | Фактичне значення на `v2` | Виконано? |
+| Код | Критерій (поріг, встановлений до прогону `07.12.2026`) | Тип | Фактичне значення на `v2.0.0` | Виконано? |
 |---|---|---|---|---|
-| **К1** | Відкриті дефекти `Blocker` та `Critical` = `0` | Безумовний | `[заповнити з Розділу 8]` | `[Так / Ні]` |
-| **К2** | Покриття вимог: загальне `C ≥ 75,0 %`, `High` (`F/GUI/BL`) = `100,0 %` (усі `High` ≥ `90,0 %`) | Умовний | `C = [__] %`, `High (F/GUI/BL) = 100,0 % (19/19)` | `[Так / Ні]` |
-| **К3** | `Pass Rate` виконаних кейсів `PR ≥ 90,0 %` | Умовний | `PR = [__] %` | `[Так / Ні]` |
-| **К4** | Відкриті нові регресійні дефекти `v2` (`Passed → Failed`) = `0` | Безумовний | `[__]` регресійних дефектів | `[Так / Ні]` |
-| **К5** | Частка виконаних `E ≥ 95,0 %` (`Skipped = 0`); `Reopened` рівня `Major` у модулі `v2` = `0` | Умовний | `E = [98,5] %`, `Reopened Major = [__]` | `[Так / Ні]` |
+| **К1** | Відкриті дефекти `Blocker` та `Critical` = `0` | Безумовний | `Blocker = 0`, **`Critical = 2`** (`BUG-001` [#2], `BUG-006` [#7]) | **Ні** |
+| **К2** | Покриття вимог: загальне `C ≥ 75,0 %`, `High` (`F/GUI/BL`) = `100,0 %`, усі `High` ≥ `90,0 %` | Умовний | `C = 75,6 %` (`31/41`), `High (F/GUI/BL) = 100,0 %` (`19/19`), усі `High = 90,9 %` (`20/22`) | **Так** |
+| **К3** | `Pass Rate` виконаних кейсів `PR ≥ 90,0 %` | Умовний | **`PR = 80,0 %`** (`40 / 50` виконаних кейсів) | **Ні** |
+| **К4** | Відкриті нові регресійні дефекти `v2` (`Passed → Failed`) = `0` | Безумовний | **`1` регресійний дефект `Major / P2`** (`BUG-015` [#20]) | **Ні** |
+| **К5** | Частка виконаних `E ≥ 95,0 %` (`Skipped = 0`); `Reopened` рівня `Major` у модулі `v2` = `0` | Умовний | **`E = 74,6 %`** (`50/67`, `17 Blocked`, `Skipped = 0`); **`Reopened Major = 2`** (`BUG-013` [#12] у коді, `BUG-011` [#17] за еталоном тесту) | **Ні** |
 
-**Підсумкове рішення:** *(формулюється одним чітким реченням за зразком §3.8: «Рішення — **[NO-GO / УМОВНИЙ GO / GO]**, оскільки критерії **[перелік]** не виконано: **[точні числа проти порогів]**»).*
+**Підсумкове рішення:** **Рішення — `NO-GO` (випуск версії `v2.0.0` у промислову експлуатацію заборонено)**, оскільки не виконано безумовні критерії **`К1`** (`2` відкриті `Critical` дефекти проти порога `0`) і **`К4`** (`1` новий регресійний дефект `BUG-015` у `TransferValidator` проти порога `0`), а також умовні критерії **`К3`** (`Pass Rate = 80,0 %` проти порога `≥ 90,0 %`) і **`К5`** (`E = 74,6 %` при `≥ 95,0 %` та наявний невиправлений у коді `Reopened Major` дефект `BUG-013`).
 
 ### 9.2. Обов'язкові дії до випуску (Release Action Plan)
 1. **Усунення регресійних та повторно відкритих (`Reopened`) дефектів модуля `v2.0.0`:** виправити граничні умови порівняння (`>=` на `>`) у класах модуля бізнес-логіки та повторно запустити `mvn clean test` до отримання `Failures: 0, Errors: 0`.

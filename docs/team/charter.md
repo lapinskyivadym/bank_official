@@ -7,7 +7,7 @@
 | 1 | Лапінський Вадим | lapinskyivadym | @telegram_vadym | Linux (Arch/Mint/Kali), C/C++, кібербезпека, робота з терміналом, Windows 10/11 |
 | 2 | Фризюк Денис | someoq | @telegram_fryziuk | Kali Linux, Windows 11, network troubleshooting, analytic mindset, reverse engineering |
 | 3 | Обозюк Олександр | oboziuk | @telegram_obodziuk | Cкладання схем, diagrams.net, уважність до деталей |
-| 4 | Мельниченко Артемій | melnychenko | @telegram_melnychenko | Менеджмент, створення презентацій, QA-теорія |
+| 4 | Мельниченко Артемій | ykotoroya-fb41 | @telegram_melnychenko | Менеджмент, створення презентацій, QA-теорія |
 
 ## 1.2. Графік ротації ролей
 
