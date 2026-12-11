@@ -143,20 +143,20 @@
 
 | ID дефекту | Issue | Джерело (Спринт) | Вимога SRS | Пов'язаний кейс / автотест | Severity | Priority | Статус до С5 | Статус після регресії `v2` |
 |---|---|---|---|---|---|---|---|---|
-| **BUG-001** | [#2](https://github.com/lapinskyivadym/bank_official/issues/2) | Demo (С3) | `F-20` | `TC-006` | `Critical` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-002** | [#3](https://github.com/lapinskyivadym/bank_official/issues/3) | Demo (С3) | `GUI-20` | `TC-011` | `Minor` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-003** | [#4](https://github.com/lapinskyivadym/bank_official/issues/4) | Demo (С3) | `BL-40` | `TC-020` | `Major` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-004** | [#5](https://github.com/lapinskyivadym/bank_official/issues/5) | Demo (С3) | `GUI-50` | `TC-021` | `Major` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-005** | [#6](https://github.com/lapinskyivadym/bank_official/issues/6) | Demo (С3) | `BL-40` | `TC-024` | `Normal` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-006** | [#7](https://github.com/lapinskyivadym/bank_official/issues/7) | Demo (С3) | `BL-40` | `TC-025` | `Critical` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-007** | [#8](https://github.com/lapinskyivadym/bank_official/issues/8) | Demo (С3) | `F-110` | `TC-034` | `Major` | `P3` | `Open` | `[Open / Closed]` |
-| **BUG-008** | [#9](https://github.com/lapinskyivadym/bank_official/issues/9) | Модуль `v1` (С4) | `BL-70` | `AccountLedgerTest#withdrawExactlyWholeBalanceIsAllowed` | `Normal` | `P3` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **BUG-009** | [#10](https://github.com/lapinskyivadym/bank_official/issues/10) | Модуль `v1` (С4) | `BL-80` | `AccountLedgerTest#historyKeepsOperationOrder` | `Minor` | `P3` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **BUG-010** | [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Модуль `v1` (С4) | `BL-30` | `LoanCalculatorTest#monthsBoundaries` | `Major` | `P3` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **BUG-011** | [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | Модуль `v1` (С4) | `BL-10` | `LoanCalculatorTest#monthlyPaymentMatchesFormula`, `#rateBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **BUG-013** | [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Модуль `v1` (С4) | `BL-40` | `TransferValidatorTest#dailyLimitBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **BUG-014** | [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Модуль `v1` (С4) | `BL-50` | `TransferValidatorTest#invalidRecipientIban` | `Major` | `P2` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **BUG-015** | #20 | Регресія v2 (С5) | BL-40 | TransferValidatorTest.amountAboveBalanceIsRejected [2] | Major | P2 | - | New |
+| **BUG-001** | [#2](https://github.com/lapinskyivadym/bank_official/issues/2) | Demo (С3) | `F-20` | `TC-006` | `Critical` | `P3` | `Open` | `Open` *(ретест Blocked на demo)* |
+| **BUG-002** | [#3](https://github.com/lapinskyivadym/bank_official/issues/3) | Demo (С3) | `GUI-20` | `TC-011` | `Minor` | `P3` | `Open` | `Open` *(підтверджено 11.12)* |
+| **BUG-003** | [#4](https://github.com/lapinskyivadym/bank_official/issues/4) | Demo (С3) | `BL-40` | `TC-020` | `Major` | `P3` | `Open` | `Open` *(підтверджено 11.12)* |
+| **BUG-004** | [#5](https://github.com/lapinskyivadym/bank_official/issues/5) | Demo (С3) | `GUI-50` | `TC-021` | `Major` | `P3` | `Open` | `[очікує ретесту ТА]` |
+| **BUG-005** | [#6](https://github.com/lapinskyivadym/bank_official/issues/6) | Demo (С3) | `BL-40` | `TC-024` | `Normal` | `P3` | `Open` | `[очікує ретесту ТА]` |
+| **BUG-006** | [#7](https://github.com/lapinskyivadym/bank_official/issues/7) | Demo (С3) | `BL-40` | `TC-025` | `Critical` | `P3` | `Open` | `[очікує ретесту ТА]` |
+| **BUG-007** | [#8](https://github.com/lapinskyivadym/bank_official/issues/8) | Demo (С3) | `F-110` | `TC-034` | `Major` | `P3` | `Open` | `[очікує ретесту ТА]` |
+| **BUG-008** | [#9](https://github.com/lapinskyivadym/bank_official/issues/9) | Модуль `v1` (С4) | `BL-70` | `AccountLedgerTest#withdrawExactlyWholeBalanceIsAllowed` | `Normal` | `P3` | `Fixed` *(заявл.)* | `Reopened` *(на затвердженні КТ)* |
+| **BUG-009** | [#10](https://github.com/lapinskyivadym/bank_official/issues/10) | Модуль `v1` (С4) | `BL-80` | `AccountLedgerTest#historyKeepsOperationOrder` | `Minor` | `P3` | `Fixed` *(заявл.)* | `Verified → Closed` *(на затвердженні КТ)* |
+| **BUG-010** | [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Модуль `v1` (С4) | `BL-30` | `LoanCalculatorTest#monthsBoundaries` | `Major` | `P3` | `Fixed` *(заявл.)* | `Verified → Closed` *(на затвердженні КТ)* |
+| **BUG-011** | [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | Модуль `v1` (С4) | `BL-10` | `LoanCalculatorTest#monthlyPaymentMatchesFormula`, `#rateBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `Reopened` *(до звірки еталона `10247.08 → 10247.15`)* |
+| **BUG-013** | [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Модуль `v1` (С4) | `BL-40` | `TransferValidatorTest#dailyLimitBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `Reopened` *(на затвердженні КТ)* |
+| **BUG-014** | [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Модуль `v1` (С4) | `BL-50` | `TransferValidatorTest#invalidRecipientIban` | `Major` | `P2` | `Fixed` *(заявл.)* | `Verified → Closed` *(на затвердженні КТ)* |
+| **BUG-015** | [#20](https://github.com/lapinskyivadym/bank_official/issues/20) | **Регресія `v2` (С5)** | `BL-40` | `TransferValidatorTest#amountAboveBalanceIsRejected [2]` | `Major` | `P2` | — | **`New`** |
 
 ### 5.2. Приклад повного звіту про дефект (`BUG-001`, GitHub Issue [#2](https://github.com/lapinskyivadym/bank_official/issues/2))
 - **Заголовок:** Вхід виконується з неправильним паролем для існуючого логіна (`F-20`) | `BUG-001`
