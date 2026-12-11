@@ -2,11 +2,11 @@
 
 | Поле | Значення |
 |---|---|
-| ID / дата | BUG-015 · 10.12.2026 |
+| ID / дата | BUG-015 ([#20](https://github.com/lapinskyivadym/bank_official/issues/20)) / 11.12.2026 |
 | Компонент | ФінКит 2.0.0, TransferValidator |
 | Вимога / тест | BL-40 · `TransferValidatorTest.amountAboveBalanceIsRejected`, набір [2] |
 | Severity / Priority | Major / P2. Дозволену операцію заблоковано; менша сума проходить. |
-| Стан | Виявлено; очікує реєстрації в GitHub Issues |
+| Стан | New. Зареєстровано в GitHub Issues #20 |
 | Середовище | Linux, Temurin 17, Maven 3.9.9, JUnit Jupiter 5.10.2 |
 | Відтворюваність | Відтворено у JUnit Console та Maven Surefire |
 
