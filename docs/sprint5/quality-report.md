@@ -171,7 +171,7 @@
 
 ## Розділ 6. Автоматизація тестування (Спринт 4)
 
-*(Базове зведення Спринту 4 із [`docs/sprint4/README.md`](../sprint4/README.md); перевіряється та за потреби доповнюється Інженером з тестування Мельниченком А.)*
+Кількість методів і запусків звірено з XML базового прогону. Параметризований метод займає один рядок у журналі; у Surefire кожен набір даних обліковується окремо.
 
 - **Технологічний стек:** Java 17 (Temurin), Maven 3.9, JUnit Jupiter `5.10.2`, Selenium WebDriver `4.21.0` (headless Chrome через Selenium Manager), Selenium IDE ([`selenium-ide/finkit.side`](../../selenium-ide/finkit.side)).
 - **Склад автоматизованого набору:**
@@ -186,16 +186,77 @@
 
 ---
 
-## Розділ 7. Регресійне тестування версії `v2.0.0` (Спринт 5)
+## Розділ 7. Регресійне тестування версії 2.0.0
 
-> **[Зона відповідальності Інженера з тестування — Мельниченка Артемія (§4.2). Заповнюється після прогону ручних кейсів і автонабору на `v2.0.0`]**
->
-> Обов'язкові елементи розділу:
-> 1. Посилання на план регресії [`docs/sprint5/regression-plan.md`](regression-plan.md), журнал регресії [`docs/sprint5/regression-log.xlsx`](regression-log.xlsx) та архіви звітів [`docs/sprint5/surefire-v1/`](surefire-v1/) і [`docs/sprint5/surefire-v2/`](surefire-v2/).
-> 2. Зведена таблиця переходів «до (`v1`) → після (`v2`)» за всіма 67 кейсами журналу (`Passed → Passed`, `Failed → Passed`, `Failed → Failed`, `Passed → Failed`, `Blocked`).
-> 3. Поіменне порівняння звітів Surefire `v1` та `v2` для всіх методів JUnit 5 і WebDriver.
-> 4. Результати верифікації 6 дефектів модуля `v1` (які перейшли у `Verified → Closed`, а які — у `Reopened` із фактичним виводом на `v2`) та результат повторної перевірки 7 дефектів demo.
-> 5. Опис знайденого **нового регресійного дефекту версії `v2.0.0`** з посиланням на [`docs/sprint5/defects-regression.md`](defects-regression.md), GitHub Issue і тест, який проходив на `v1` і впав на `v2`.
+Стан на 11.12.2026. Класи з архіву С5 перевірено тестами з main (ca08b09). Джерела: [план](regression-plan.md), [журнал на 67 кейсів](regression-log.xlsx), [Surefire v1](surefire-v1/) і [Surefire v2](surefire-v2/).
+
+| Результат v1 | Passed на v2 | Failed на v2 | Blocked на v2 | Очікують | Усього |
+|---|---:|---:|---:|---:|---:|
+| Passed | 19 | 1 | 16 | 16 | 52 |
+| Failed | 4 | 5 | 1 | 4 | 14 |
+| Blocked | 0 | 0 | 1 | 0 | 1 |
+
+До журналу входять 20 командних методів JUnit, сім WebDriver і 40 ручних кейсів. У JUnit на v2 виконано 54 запуски з урахуванням двох зразків: 49 успішних, п’ять невдалих тверджень, нуль помилок виконання. На v1 відповідно 44 успішні, дев’ять невдалих тверджень та одна помилка. Для повного запуску використано ізольований ParaBank 6.0.0-SNAPSHOT (Parasoft), Tomcat і Chrome for Testing 159.0.8154.59. У тимчасовій копії двох UI-класів налаштовано локальну адресу та параметри запуску Chrome; кроки й твердження тестів збережено. Повторний повний прогін: 61 запуск, 56 Passed, 5 Failures, 0 Errors, 0 Skipped. Усі сім UI-сценаріїв пройшли. Під час попередньої спроби AdditionalCabinetUiTests зупинився у @BeforeAll через StaleElementReferenceException при натисканні INIT. Повторення того самого набору дало 3/3 та 4/4. У surefire-v2 збережено один повний повторний прогін. Для публічного стенда плану С5 усі сім рядків мають Blocked: у @BeforeAll тести змінюють спільні налаштування та ініціалізують БД. Рішення щодо зарахування ізольованого прогону ухвалює КТ.
+
+### Порівняння автотестів
+
+У дужках зазначено кількість успішних наборів із загальної кількості.
+
+| Клас і метод | v1 | v2 |
+|---|---|---|
+| `AccountLedgerTest.newLedgerIsEmpty` | Passed (1/1) | Passed (1/1) |
+| `AccountLedgerTest.depositThenPartialWithdrawChangesBalance` | Passed (1/1) | Passed (1/1) |
+| `AccountLedgerTest.withdrawExactlyWholeBalanceIsAllowed` | Failed (0/1) | Failed (0/1) |
+| `AccountLedgerTest.withdrawAboveBalanceIsRejected` | Passed (1/1) | Passed (1/1) |
+| `AccountLedgerTest.nonPositiveAmountsAreRejected` | Passed (4/4) | Passed (4/4) |
+| `AccountLedgerTest.historyKeepsOperationOrder` | Failed (0/1) | Passed (1/1) |
+| `AccountLedgerTest.historyIsUnmodifiable` | Passed (1/1) | Passed (1/1) |
+| `LoanCalculatorTest.monthlyPaymentMatchesFormula` | Failed (2/4) | Passed (4/4) |
+| `LoanCalculatorTest.totalInterestEqualsPaymentTimesMonthsMinusPrincipal` | Passed (1/1) | Passed (1/1) |
+| `LoanCalculatorTest.principalBoundaries` | Passed (4/4) | Passed (4/4) |
+| `LoanCalculatorTest.monthsBoundaries` | Failed (3/4) | Passed (4/4) |
+| `LoanCalculatorTest.rateBoundaries` | Failed (2/4) | Failed (3/4) |
+| `LoanCalculatorTest.nullArgumentsThrow` | Passed (1/1) | Passed (1/1) |
+| `TransferValidatorTest.ibanFormat` | Passed (7/7) | Passed (7/7) |
+| `TransferValidatorTest.nonPositiveAmountIsRejected` | Passed (4/4) | Passed (4/4) |
+| `TransferValidatorTest.amountAboveBalanceIsRejected` | Passed (3/3) | Failed (2/3) |
+| `TransferValidatorTest.sameAccountIsRejected` | Passed (2/2) | Passed (2/2) |
+| `TransferValidatorTest.dailyLimitBoundaries` | Failed (4/6) | Failed (4/6) |
+| `TransferValidatorTest.invalidSenderIban` | Passed (1/1) | Passed (1/1) |
+| `TransferValidatorTest.invalidRecipientIban` | Failed (0/1) | Passed (1/1) |
+| `ParaBankTransfersUiTest.validLoginOpensAccountOverview` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `ParaBankTransfersUiTest.logoutProtectsOverview` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `ParaBankTransfersUiTest.savingsAccountReceivesOpeningDeposit` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `ParaBankTransfersUiTest.transfersOneCentBetweenOwnAccounts` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `AdditionalCabinetUiTests.accountsOverviewAndAccountDetailsFilter` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `AdditionalCabinetUiTests.openNewAccountSuccessfully` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `AdditionalCabinetUiTests.invalidTransferAmountShowsValidationError` | Passed (1/1) | Passed (локально); Blocked (публічний стенд) |
+| `ExampleTest.monthlyPaymentReferenceCase` | Passed (1/1) | Passed (1/1) |
+| `ExampleTest.validTransferHasNoErrors` | Passed (1/1) | Passed (1/1) |
+
+### Результати перевірки виправлень
+
+| Issue | Фактичний результат і рекомендація КТ |
+|---|---|
+| [#9](https://github.com/lapinskyivadym/bank_official/issues/9) | Після зарахування 100.00 грн виклик withdraw(100.00) завершується IllegalStateException про недостатність коштів. Запропонований статус — Reopened. |
+| [#10](https://github.com/lapinskyivadym/bank_official/issues/10) | Після +10.00, +20.00, −5.00 історія повертає три записи у хронологічному порядку з балансами 10.00, 30.00 і 25.00. Запропоновано Verified → Closed. |
+| [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Залишок 60000.00. Обидва дозволені набори (0 + 50000.00 і 30000 + 20000.00) повертають [DAILY_LIMIT_EXCEEDED]. Решта 4 набори пройшли. Запропонований статус — Reopened. |
+| [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Для IBAN одержувача UA123 метод повертає [INVALID_TO_IBAN]. Запропоновано Verified → Closed. |
+| [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Для P=10000, r=12%, n=3 метод повертає 3400.22 грн. Усі чотири набори monthsBoundaries пройшли. Запропоновано Verified → Closed. |
+| [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | monthlyPaymentMatchesFormula пройшов 4/4, rateBoundaries — 3/4. Для P=100000, r=40%, n=12 тест очікує 10247.08 грн, v1 дала 10245.13, v2 дала 10247.15. За BL-10: i=40/1200, A=100000·i/(1−(1+i)^(−12))=10247.148286… → 10247.15 грн. За процедурою червоний метод передано КТ на повторний розгляд (Reopened до звірки еталона). Розрахунок v2 відповідає SRS; для закриття узгодити очікуване значення і повторити тест. |
+
+Новий дефект за BL-40 — [BUG-015, переказ усього залишку](defects-regression.md). Другий набір методу amountAboveBalanceIsRejected змінився з Passed на Failed. До реєстрації в трекері використано внутрішній ID BUG-015.
+
+### Ручні кейси та дефекти demo
+
+TC-001…020 (ІТ): 7 Passed, 2 Failed, 11 Blocked. Для TC-002, TC-003, TC-004 і TC-007 підтверджено відповідні повідомлення валідації. TC-009 відхилив запит із підставним SSN. TC-011 підтвердив BUG-002 (#3), TC-020 підтвердив BUG-003 (#4). Ретест BUG-001 (#2) заблоковано після внутрішньої помилки контрольного входу. Для TC-008 бракувало підтвердженого точного SSN тестового клієнта. Позитивний сценарій відновлення доступу не виконано.
+
+Після успішної реєстрації tester кабінет відобразив меню, але Accounts Overview і завантаження рахунків у Open New Account завершилися повідомленням «An internal error has occurred and has been logged.». Для кейсів, яким потрібен залишок $1500.00, попередній прогін на публічному стенді зафіксував $515.50. Для TC-017 і TC-019 додатково підтверджено відкриття SAVINGS і переказ $0.01 за фактичних залишків. TC-018 заблоковано, оскільки стенд автоматично створив стартовий рахунок. Причини й дати є в журналі (§3.1). Схожі збої в кабінеті описані в [публічному E2E-проєкті](https://github.com/avi-abramov/parabank-e2e-automation-framework#notes).
+
+**Резерв за SRS 1.1.** 11.12 перевірено доступність [GlobalSQA Banking Project](https://www.globalsqa.com/angularJs-protractor/BankingProject/#/login). Вхід здійснюється вибором підготовленого клієнта без пароля. Відкрився кабінет із рахунком, балансом та кнопками Transactions, Deposit і Withdrawl. Цей стенд придатний для окремої перевірки огляду рахунку та історії. Картки ParaBank вимагають інші форми, передумови та переказ між рахунками, тому результати GlobalSQA не підставлялися у колонку v2. Звіти семи WebDriver-сценаріїв на ізольованому ParaBank наведено вище.
+
+Для TC-021…040 очікуються результати ТА.
+
 
 ---
 
