@@ -1,0 +1,20 @@
+-------------------------------------------------------------------------------
+Test set: ua.kpi.tzyapz.finkit.AccountLedgerTest
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.033 s <<< FAILURE! -- in ua.kpi.tzyapz.finkit.AccountLedgerTest
+ua.kpi.tzyapz.finkit.AccountLedgerTest.withdrawExactlyWholeBalanceIsAllowed -- Time elapsed: 0.002 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: овердрафту немає: сума рівно дорівнює балансу ==> Unexpected exception thrown: java.lang.IllegalStateException: Овердрафт заборонено: недостатньо коштів
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:53)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:40)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3187)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.withdrawExactlyWholeBalanceIsAllowed(AccountLedgerTest.java:91)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.IllegalStateException: Овердрафт заборонено: недостатньо коштів
+	at ua.kpi.tzyapz.finkit.AccountLedger.withdraw(AccountLedger.java:40)
+	at ua.kpi.tzyapz.finkit.AccountLedgerTest.lambda$withdrawExactlyWholeBalanceIsAllowed$7(AccountLedgerTest.java:91)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:49)
+	... 6 more
