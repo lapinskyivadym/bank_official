@@ -156,7 +156,7 @@
 | **BUG-011** | [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | Модуль `v1` (С4) | `BL-10` | `LoanCalculatorTest#monthlyPaymentMatchesFormula`, `#rateBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
 | **BUG-013** | [#12](https://github.com/lapinskyivadym/bank_official/issues/12) | Модуль `v1` (С4) | `BL-40` | `TransferValidatorTest#dailyLimitBoundaries` | `Major` | `P2` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
 | **BUG-014** | [#15](https://github.com/lapinskyivadym/bank_official/issues/15) | Модуль `v1` (С4) | `BL-50` | `TransferValidatorTest#invalidRecipientIban` | `Major` | `P2` | `Fixed` *(заявл.)* | `[Closed / Reopened]` |
-| **`[BUG-015]`** | `[#__]` | **Регресія `v2` (С5)** | `[BL-__]` | `[Клас#метод, що проходив на v1 і впав на v2]` | `[Major]` | `[P2]` | — | **`[New / Open]`** |
+| **BUG-015** | #20 | Регресія v2 (С5) | BL-40 | TransferValidatorTest.amountAboveBalanceIsRejected [2] | Major | P2 | - | New |
 
 ### 5.2. Приклад повного звіту про дефект (`BUG-001`, GitHub Issue [#2](https://github.com/lapinskyivadym/bank_official/issues/2))
 - **Заголовок:** Вхід виконується з неправильним паролем для існуючого логіна (`F-20`) | `BUG-001`
@@ -245,7 +245,7 @@
 | [#16](https://github.com/lapinskyivadym/bank_official/issues/16) | Для P=10000, r=12%, n=3 метод повертає 3400.22 грн. Усі чотири набори monthsBoundaries пройшли. Запропоновано Verified → Closed. |
 | [#17](https://github.com/lapinskyivadym/bank_official/issues/17) | monthlyPaymentMatchesFormula пройшов 4/4, rateBoundaries — 3/4. Для P=100000, r=40%, n=12 тест очікує 10247.08 грн, v1 дала 10245.13, v2 дала 10247.15. За BL-10: i=40/1200, A=100000·i/(1−(1+i)^(−12))=10247.148286… → 10247.15 грн. За процедурою червоний метод передано КТ на повторний розгляд (Reopened до звірки еталона). Розрахунок v2 відповідає SRS; для закриття узгодити очікуване значення і повторити тест. |
 
-Новий дефект за BL-40 — [BUG-015, переказ усього залишку](defects-regression.md). Другий набір методу amountAboveBalanceIsRejected змінився з Passed на Failed. До реєстрації в трекері використано внутрішній ID BUG-015.
+Новий дефект за BL-40 - [BUG-015, переказ усього залишку](defects-regression.md). Другий набір методу amountAboveBalanceIsRejected змінився з Passed на Failed. Дефект зареєстровано в GitHub Issues #20.
 
 ### Ручні кейси та дефекти demo
 
